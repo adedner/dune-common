@@ -17,6 +17,7 @@ Helpers for integrating Python-based tests into the DUNE test infrastructure.
       [SCRIPT <script...>]
       [MODULE <module...>]
       [LABELS <labels...>]
+      [CMAKE_GUARD <condition...>]
       [WORKING_DIRECTORY <dir>]
       [TIMEOUT <seconds>]
       [NAME <name>]
@@ -35,6 +36,11 @@ Helpers for integrating Python-based tests into the DUNE test infrastructure.
   ``LABELS``
     Labels attached to the test. The label ``python`` is added by default. The
     labels are forwarded to :cmake:command:`dune_add_test()`.
+
+  ``CMAKE_GUARD``
+    Conditions evaluated by CMake before adding the test. Use this instead of
+    guarding the call with a plain ``if()`` when you want the test summary to
+    report the case as skipped.
 
   ``WORKING_DIRECTORY``
     Working directory used for the command. The default is the current build
@@ -102,6 +108,7 @@ function(dune_python_add_test)
                 CMD_ARGS ${PYTEST_CMD_ARGS}
                 PYTHON_TEST
                 LABELS ${PYTEST_LABELS}
+                CMAKE_GUARD DUNE_ENABLE_PYTHONBINDINGS ${PYTEST_CMAKE_GUARD}
                 WORKING_DIRECTORY ${PYTEST_WORKING_DIRECTORY}
                 TIMEOUT ${PYTEST_TIMEOUT}
                 ${PYTEST_UNPARSED_ARGUMENTS}
