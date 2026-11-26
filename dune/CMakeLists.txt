@@ -2,10 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-GPL-2.0-only-with-DUNE-exception
 
 add_subdirectory(common)
+add_subdirectory(python)
 
-# if Python bindings are enabled, include necessary sub directories.
-if(DUNE_ENABLE_PYTHONBINDINGS)
-  add_subdirectory(python)
-else()
+if(NOT DUNE_ENABLE_PYTHONBINDINGS)
   exclude_subdir_from_headercheck(python)
 endif()
