@@ -60,3 +60,22 @@ reuse:
   before_script: ""
   script:
     - reuse lint
+
+check-github-api:
+  image: registry.dune-project.org/docker/ci/ubuntu:26.04
+  stage: downstream # can also add a new stage to the 'stages' array in ci-config later
+  before_script: []
+  script:
+    - |
+      status=$(curl --silent --show-error \
+        --output /tmp/github-body \
+        --write-out '%{http_code}' \
+        https://api.github.com/rate_limit) || exit 1
+      cat /tmp/github-body
+      echo "HTTP $status"
+      test "$status" = "200"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true      
+  tags: [duneci]
